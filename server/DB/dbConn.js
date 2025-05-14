@@ -15,4 +15,30 @@ conn.connect((err) => {
   console.log('Connection established');
 })
 
-module.exports = conn; 
+let db = {};
+
+// Query to find user by email
+db.findUserByEmail = (email) => {
+  return new Promise((resolve, reject) => {
+    conn.query('SELECT * FROM users WHERE email = ?', [email], (err, results) => {
+      if (err) return reject(err);
+      resolve(results);
+    });
+  });
+};
+
+// Query to insert a new user
+db.insertUser = (name, last_name, email, password) => {
+  return new Promise((resolve, reject) => {
+    conn.query(
+      'INSERT INTO users (name, last_name, email, password) VALUES (?, ?, ?, ?)',
+      [name, last_name, email, password],
+      (err, result) => {
+        if (err) return reject(err);
+        resolve(result);
+      }
+    );
+  });
+};
+
+module.exports = db;
