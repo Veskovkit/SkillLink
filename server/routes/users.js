@@ -41,6 +41,13 @@ users.post('/login', async (req, res) => {
 
     const user = result[0];
     if (user.password === password) {
+      req.session.logged_in = true;
+      req.session.user_id = user.id;
+      req.session.user_email = user.email;
+      req.session.user_name = user.name;
+      
+      
+      
       return res.status(200).json({ success: true, message: "Login successful", user });
     } else {
       return res.status(401).json({ success: false, message: "Incorrect password" });
@@ -48,6 +55,31 @@ users.post('/login', async (req, res) => {
   } catch (err) {
     console.error(err);
     return res.status(500).json({ success: false, message: "DB error during login." });
+  }
+});
+
+users.get('/session', (req, res) => {
+  try {
+    res.json(req.session);
+  } catch (err) {
+    console.error(err);
+    res.sendStatus(500);
+  }
+});
+
+users.get('/logout', (req, res) => {
+  try {
+    req.session.destroy(err => {
+      if (err) {
+        res.json({ status: { success: false, msg: err } });
+      } else {
+        res.clearCookie('connect.sid');
+        res.json({ status: { success: true, msg: null } });
+      }
+    });
+  } catch (err) {
+    console.error(err);
+    res.sendStatus(500);
   }
 });
 

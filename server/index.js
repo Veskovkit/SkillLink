@@ -4,6 +4,7 @@ const conn = require('./DB/dbConn');  // Import the connection
 require('dotenv').config(); // This loads the .env file
 const app = express();
 const cors = require('cors');
+
 const PORT = 5188;
 
 
@@ -12,10 +13,22 @@ const PORT = 5188;
 const usersRoute = require('./routes/users');
 
 //config
+const session = require('express-session')
+
+app.set('trust proxy', 1) // trust first proxy
+app.use(session({
+   secret: 'some secret',
+   resave: true,
+   saveUninitialized: true,
+   cookie: { secure: false }
+  }))
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors({
   methods: ["GET", "POST"],
+  origin: 'http://localhost:5188',
+  credentials: true
 }))
 
 
