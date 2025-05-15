@@ -27,7 +27,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors({
   methods: ["GET", "POST"],
-  origin: 'http://localhost:5188',
+  origin: 'http://localhost:3000',
   credentials: true
 }))
 

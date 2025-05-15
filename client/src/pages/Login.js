@@ -12,8 +12,13 @@ function Login() {
   const handleSubmit = async e => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://localhost:5188/api/users/login', form);
+      const res = await axios.post(
+        'http://localhost:5188/api/users/login',
+        form,
+        { withCredentials: true }
+      )
       setMessage(res.data.message);
+      window.location.href = '/';
     } catch (err) {
       setMessage("Login error");
     }

@@ -1,11 +1,45 @@
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import axios from 'axios';
+import './Navbar.css';
 
 export default function Navbar() {
+  const [session, setSession] = useState({ logged_in: false, user_name: '' });
+
+  useEffect(() => {
+    axios.get('http://localhost:5188/api/users/session', { withCredentials: true })
+      .then(res => {
+        setSession(res.data);
+      })
+      .catch(err => console.error("Session fetch error", err));
+  }, []);
+
+  const handleLogout = () => {
+    axios.get('http://localhost:5188/api/users/logout', { withCredentials: true })
+      .then(() => {
+        setSession({ logged_in: false, user_name: '' });
+        window.location.reload();
+      });
+  };
+
   return (
-    <nav style={{ padding: '10px', borderBottom: '1px solid #ccc' }}>
-      <Link to="/">Home</Link> | 
-      <Link to="/login"> Login</Link> |
-      <Link to="/register"> Register</Link> 
+    <nav className="navbar">
+      <div className="left">
+        <Link to="/">Home</Link>
+      </div>
+      <div className="right">
+        {!session.logged_in ? (
+          <>
+            <Link to="/login">Login</Link>
+            <Link to="/register">Register</Link>
+          </>
+        ) : (
+          <>
+            <span className="user">👤 {session.user_name}</span>
+            <button onClick={handleLogout}>Logout</button>
+          </>
+        )}
+      </div>
     </nav>
   );
 }
