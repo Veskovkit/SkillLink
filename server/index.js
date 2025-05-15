@@ -11,6 +11,8 @@ const PORT = 5188;
 
 //local files
 const usersRoute = require('./routes/users');
+const listingRoutes = require('./routes/listings');
+
 
 //config
 const session = require('express-session')
@@ -27,7 +29,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors({
   methods: ["GET", "POST"],
-  origin: 'http://localhost:3000',
+  origin: 'http://88.200.63.148:3000',
   credentials: true
 }))
 
@@ -44,4 +46,6 @@ app.listen(PORT, () => {
 
 //routes
 app.use('/api/users', usersRoute);
+app.use('/api/listings', listingRoutes);
+
 

@@ -40,5 +40,17 @@ db.insertUser = (name, last_name, email, password) => {
     );
   });
 };
+//insert a new listing
+db.insertListing = (user_id, title, description, category, price, location) => {
+  return new Promise((resolve, reject) => {
+    const sql = `
+      INSERT INTO listings (user_id, title, description, category, price, location)
+      VALUES (?, ?, ?, ?, ?, ?)`;
+    conn.query(sql, [user_id, title, description, category, price, location], (err, result) => {
+      if (err) return reject(err);
+      resolve(result);
+    });
+  });
+};
 
 module.exports = db;

@@ -7,7 +7,7 @@ export default function Home() {
   const [listings, setListings] = useState([]);
 
   useEffect(() => {
-    axios.get('http://localhost:5188/api/listings')
+    axios.get('http://88.200.63.148:5188/api/listings')
       .then(res => setListings(res.data))
       .catch(err => console.error('Error loading listings:', err));
   }, []);
