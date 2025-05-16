@@ -41,5 +41,21 @@ listings.get('/all', async (req, res) => {
   }
 });
 
+listings.get('/:id', async (req, res) => {
+  const listingId = req.params.id;
+
+  try {
+    const listing = await DB.getListingById(listingId);
+    if (!listing) {
+      return res.status(404).json({ success: false, message: "Listing not found" });
+    }
+    res.json(listing);
+  } catch (err) {
+    console.error("Error fetching listing:", err);
+    res.sendStatus(500);
+  }
+});
+
+
 
 module.exports = listings;

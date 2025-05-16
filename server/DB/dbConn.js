@@ -68,5 +68,21 @@ db.getAllListings = () => {
   });
 };
 
+db.getListingById = (id) => {
+  return new Promise((resolve, reject) => {
+    const sql = `
+      SELECT l.*, u.name AS owner_name, u.contact, u.location AS user_location
+      FROM listings l
+      JOIN users u ON l.user_id = u.id
+      WHERE l.id = ?
+    `;
+    conn.query(sql, [id], (err, results) => {
+      if (err) return reject(err);
+      resolve(results[0]); 
+    });
+  });
+};
+
+
 
 module.exports = db;

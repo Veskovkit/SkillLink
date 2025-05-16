@@ -1,5 +1,6 @@
 import React from 'react';
 import './ListingCard.css';
+import { Link } from 'react-router-dom';
 
 export default function ListingCard({ listing }) {
   return (
@@ -10,6 +11,8 @@ export default function ListingCard({ listing }) {
       <p><strong>Category:</strong> {listing.category}</p>
       <p><strong>Location:</strong> {listing.location}</p>
       <p><em>Posted by: {listing.owner_name}</em></p>
+      <Link to={`/listing/${listing.id}`}>View Details</Link>
+
     </div>
   );
 }
