@@ -31,4 +31,15 @@ listings.post('/create', async (req, res) => {
   }
 });
 
+listings.get('/all', async (req, res) => {
+  try {
+    const data = await DB.getAllListings();
+    res.json(data);
+  } catch (err) {
+    console.error("Get listings error:", err);
+    res.sendStatus(500);
+  }
+});
+
+
 module.exports = listings;

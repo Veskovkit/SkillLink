@@ -16,7 +16,7 @@ function CreateListing() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    axios.get('http://localhost:5188/api/users/session', { withCredentials: true })
+    axios.get('http://88.200.63.148:5188/api/users/session', { withCredentials: true })
       .then(res => {
         if (!res.data.logged_in) {
           navigate('/login');

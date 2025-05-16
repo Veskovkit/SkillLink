@@ -53,4 +53,20 @@ db.insertListing = (user_id, title, description, category, price, location) => {
   });
 };
 
+db.getAllListings = () => {
+  return new Promise((resolve, reject) => {
+    const sql = `
+      SELECT l.*, u.name AS owner_name
+      FROM listings l
+      JOIN users u ON l.user_id = u.id
+      ORDER BY l.created_id DESC
+    `;
+    conn.query(sql, (err, results) => {
+      if (err) return reject(err);
+      resolve(results);
+    });
+  });
+};
+
+
 module.exports = db;
