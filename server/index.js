@@ -12,6 +12,8 @@ const PORT = 5188;
 //local files
 const usersRoute = require('./routes/users');
 const listingRoutes = require('./routes/listings');
+const reportRoutes = require('./routes/reports');
+
 
 
 //config
@@ -47,5 +49,7 @@ app.listen(PORT, () => {
 //routes
 app.use('/api/users', usersRoute);
 app.use('/api/listings', listingRoutes);
+app.use('/api/reports', reportRoutes);
+
 
 

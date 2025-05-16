@@ -121,6 +121,19 @@ db.deleteListingById = (id) => {
     });
   });
 };
+db.reportListing = (userId, listingId, reason) => {
+  return new Promise((resolve, reject) => {
+    const sql = `
+      INSERT INTO reports (reported_by, service_id, reason)
+      VALUES (?, ?, ?)
+    `;
+    conn.query(sql, [userId, listingId, reason], (err, result) => {
+      if (err) return reject(err);
+      resolve(result);
+    });
+  });
+};
+
 
 
 
