@@ -28,7 +28,7 @@ app.use(session({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors({
-  methods: ["GET", "POST"],
+  methods: ["GET", "POST", "DELETE"],
   origin: 'http://88.200.63.148:3007',
   credentials: true
 }))

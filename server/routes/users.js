@@ -45,6 +45,8 @@ users.post('/login', async (req, res) => {
       req.session.user_id = user.id;
       req.session.user_email = user.email;
       req.session.user_name = user.name;
+      req.session.role = user.role;
+
       
       
       

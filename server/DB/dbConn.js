@@ -112,6 +112,17 @@ db.searchListings = (category, keyword) => {
   });
 };
 
+db.deleteListingById = (id) => {
+  return new Promise((resolve, reject) => {
+    const sql = `DELETE FROM listings WHERE id = ?`;
+    conn.query(sql, [id], (err, result) => {
+      if (err) return reject(err);
+      resolve(result);
+    });
+  });
+};
+
+
 
 
 module.exports = db;

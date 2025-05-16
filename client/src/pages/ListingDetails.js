@@ -1,23 +1,41 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './ListingDetails.css';
 
 export default function ListingDetails() {
   const { id } = useParams();
-  const [listing, setListing] = useState([]);
+  const navigate = useNavigate();
+
+  const [listing, setListing] = useState(null);
+  const [session, setSession] = useState(null);
 
   useEffect(() => {
     axios.get(`http://88.200.63.148:5188/api/listings/${id}`)
       .then(res => setListing(res.data))
-      
       .catch(err => console.error("Failed to fetch listing", err));
+
+    axios.get('http://88.200.63.148:5188/api/users/session', { withCredentials: true })
+      .then(res => setSession(res.data))
+      .catch(err => console.error("Session fetch error", err));
   }, [id]);
-  
+
+  const handleDelete = () => {
+    if (window.confirm("Are you sure you want to delete this listing?")) {
+      axios.delete(`http://88.200.63.148:5188/api/listings/${id}`, { withCredentials: true })
+        .then(() => {
+          alert("Listing deleted.");
+          navigate('/');
+        })
+        .catch(err => {
+          alert("Delete failed: " + err.response?.data?.message);
+        });
+    }
+  };
 
   if (!listing) return <p>Loading listing...</p>;
 
-   return (
+  return (
     <div className="listing-details-container">
       <h2>{listing.title}</h2>
       <p><strong>Category:</strong> {listing.category}</p>
@@ -26,6 +44,10 @@ export default function ListingDetails() {
       <p><strong>Location:</strong> {listing.location}</p>
       <p><strong>Posted by:</strong> {listing.owner_name}</p>
       <p><strong>Contact:</strong> {listing.contact}</p>
+
+      {session && (session.user_id === listing.user_id || session.role === 'admin') && (
+        <button className="delete-btn" onClick={handleDelete}>Delete Listing</button>
+      )}
     </div>
   );
 }

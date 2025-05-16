@@ -68,6 +68,36 @@ listings.get('/:id', async (req, res) => {
   }
 });
 
+listings.delete('/:id', async (req, res) => {
+  const listingId = req.params.id;
+
+  if (!req.session.logged_in) {
+    return res.status(401).json({ success: false, message: "Unauthorized" });
+  }
+
+  try {
+    const listing = await DB.getListingById(listingId);
+
+    if (!listing) {
+      return res.status(404).json({ success: false, message: "Listing not found" });
+    }
+
+    const isOwner = listing.user_id === req.session.user_id;
+    const isAdmin = req.session.role === 'admin';
+
+    if (!isOwner && !isAdmin) {
+      return res.status(403).json({ success: false, message: "Access denied" });
+    }
+
+    await DB.deleteListingById(listingId);
+    res.json({ success: true, message: "Listing deleted" });
+  } catch (err) {
+    console.error("Delete error:", err);
+    res.sendStatus(500);
+  }
+});
+
+
 
 
 
