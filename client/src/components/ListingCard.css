@@ -1,11 +1,20 @@
 .listing-card {
+  background: white;
   padding: 20px;
-  background-color: #f8f8f8;
-  border-radius: 8px;
-  box-shadow: 0 0 5px rgba(0,0,0,0.1);
-  transition: transform 0.2s ease;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  transition: box-shadow 0.2s ease-in-out;
 }
 
 .listing-card:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
   transform: scale(1.02);
+}
+
+.listing-card h3 {
+  margin-top: 0;
+}
+
+.listing-card p {
+  margin: 8px 0;
 }

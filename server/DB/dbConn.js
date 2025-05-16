@@ -83,6 +83,35 @@ db.getListingById = (id) => {
   });
 };
 
+db.searchListings = (category, keyword) => {
+  return new Promise((resolve, reject) => {
+    let sql = `
+      SELECT l.*, u.name AS owner_name
+      FROM listings l
+      JOIN users u ON l.user_id = u.id
+      WHERE 1=1
+    `;
+    const values = [];
+
+    if (category) {
+      sql += ` AND l.category = ?`;
+      values.push(category);
+    }
+
+    if (keyword) {
+      sql += ` AND (l.title LIKE ? OR l.description LIKE ?)`;
+      values.push(`%${keyword}%`, `%${keyword}%`);
+    }
+
+    sql += ` ORDER BY l.created_id DESC`;
+
+    conn.query(sql, values, (err, results) => {
+      if (err) return reject(err);
+      resolve(results);
+    });
+  });
+};
+
 
 
 module.exports = db;

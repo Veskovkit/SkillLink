@@ -41,6 +41,18 @@ listings.get('/all', async (req, res) => {
   }
 });
 
+listings.get('/search', async (req, res) => {
+  const { category, q } = req.query;
+
+  try {
+    const results = await DB.searchListings(category, q);
+    res.json(results);
+  } catch (err) {
+    console.error("Search error:", err);
+    res.sendStatus(500);
+  }
+});
+
 listings.get('/:id', async (req, res) => {
   const listingId = req.params.id;
 
@@ -55,6 +67,7 @@ listings.get('/:id', async (req, res) => {
     res.sendStatus(500);
   }
 });
+
 
 
 
