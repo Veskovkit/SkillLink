@@ -24,4 +24,32 @@ reports.post('/', async (req, res) => {
   }
 });
 
+reports.get('/', async (req, res) => {
+  if (!req.session.logged_in || req.session.role !== 'admin') {
+    return res.status(403).json({ success: false, message: "Access denied" });
+  }
+
+  try {
+    const results = await DB.getAllReports();
+    res.json(results);
+  } catch (err) {
+    console.error("Report fetch error:", err);
+    res.sendStatus(500);
+  }
+});
+
+reports.delete('/:id', async (req, res) => {
+  if (!req.session.logged_in || req.session.role !== 'admin') {
+    return res.status(403).json({ success: false, message: "Access denied" });
+  }
+
+  try {
+    await DB.deleteReportById(req.params.id);
+    res.json({ success: true, message: "Report resolved" });
+  } catch (err) {
+    console.error("Report delete error:", err);
+    res.sendStatus(500);
+  }
+});
+
 module.exports = reports;

@@ -6,6 +6,7 @@ import Register from './pages/Register';
 import Login from './pages/Login';
 import CreateListing from './pages/CreateListing';
 import ListingDetails from './pages/ListingDetails';
+import AdminReports from './pages/AdminReports';
 
 
 
@@ -19,6 +20,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/create-listing" element={<CreateListing />} />
         <Route path="/listing/:id" element={<ListingDetails />} />
+        <Route path="/admin/reports" element={<AdminReports />} />
       </Routes>
     </Router>
   );

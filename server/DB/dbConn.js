@@ -133,6 +133,31 @@ db.reportListing = (userId, listingId, reason) => {
     });
   });
 };
+db.getAllReports = () => {
+  return new Promise((resolve, reject) => {
+    const sql = `
+      SELECT r.id, r.reason, r.service_id, u.id AS reporter_id, u.name AS reporter_name, l.title AS listing_title
+      FROM reports r
+      JOIN users u ON r.reported_by = u.id
+      JOIN listings l ON r.service_id = l.id
+      ORDER BY r.id DESC
+    `;
+    conn.query(sql, (err, results) => {
+      if (err) return reject(err);
+      resolve(results);
+    });
+  });
+};
+
+db.deleteReportById = (id) => {
+  return new Promise((resolve, reject) => {
+    conn.query(`DELETE FROM reports WHERE id = ?`, [id], (err, result) => {
+      if (err) return reject(err);
+      resolve(result);
+    });
+  });
+};
+
 
 
 

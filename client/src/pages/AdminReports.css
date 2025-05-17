@@ -1,0 +1,33 @@
+.admin-reports-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fdfdfd;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.admin-reports-container h2 {
+  margin-bottom: 20px;
+}
+
+.admin-reports-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-reports-container th,
+.admin-reports-container td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+.admin-reports-container button {
+  padding: 6px 10px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}

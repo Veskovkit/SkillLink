@@ -39,6 +39,8 @@ export default function Navbar() {
         ) : (
           <>
             <span className="user">👤 {session.user_name}</span>
+            {session.role === 'admin' && (
+                <Link to="/admin/reports" className="admin-btn">Admin Panel</Link>)}
             <button onClick={handleLogout}>Logout</button>
           </>
         )}

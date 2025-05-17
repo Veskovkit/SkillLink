@@ -68,7 +68,7 @@ export default function ListingDetails() {
             {session && (session.user_id === listing.user_id || session.role === 'admin') && (
                 <button className="delete-btn" onClick={handleDelete}>Delete Listing</button>
             )}
-            {session && (
+            {session?.logged_in && (
                 <>
                     <button onClick={() => setShowReport(true)}>Report Listing</button>
                     {showReport && (
