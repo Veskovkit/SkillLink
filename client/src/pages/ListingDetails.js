@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import './ListingDetails.css';
 
 export default function ListingDetails() {
     const { id } = useParams();
@@ -55,36 +54,46 @@ export default function ListingDetails() {
 
     if (!listing) return <p>Loading listing...</p>;
 
-    return (
-        <div className="listing-details-container">
-            <h2>{listing.title}</h2>
-            <p><strong>Category:</strong> {listing.category}</p>
-            <p><strong>Description:</strong> {listing.description}</p>
-            <p><strong>Price:</strong> ${listing.price}</p>
-            <p><strong>Location:</strong> {listing.location}</p>
-            <p><strong>Posted by:</strong> {listing.owner_name}</p>
-            <p><strong>Contact:</strong> {listing.contact}</p>
+   return (
+  <div className="container mt-5" style={{ maxWidth: "700px" }}>
+    <div className="mb-4">
+      <h2 className="mb-1">{listing.title}</h2>
+      <span className="badge bg-secondary">{listing.category}</span>
+    </div>
 
-            {session && (session.user_id === listing.user_id || session.role === 'admin') && (
-                <button className="delete-btn" onClick={handleDelete}>Delete Listing</button>
-            )}
-            {session?.logged_in && (
-                <>
-                    <button onClick={() => setShowReport(true)}>Report Listing</button>
-                    {showReport && (
-                        <div className="report-modal">
-                            <textarea
-                                placeholder="Enter your report reason"
-                                value={reason}
-                                onChange={e => setReason(e.target.value)}
-                            />
-                            <button onClick={submitReport}>Submit Report</button>
-                            <button onClick={() => setShowReport(false)}>Cancel</button>
-                        </div>
-                    )}
-                </>
-            )}
+    <ul className="list-group mb-4 shadow-sm">
+      <li className="list-group-item"><strong>Description:</strong> {listing.description}</li>
+      <li className="list-group-item"><strong>Price:</strong> ${listing.price}</li>
+      <li className="list-group-item"><strong>Location:</strong> {listing.location}</li>
+      <li className="list-group-item"><strong>Posted by:</strong> {listing.owner_name}</li>
+      <li className="list-group-item"><strong>Contact:</strong> {listing.contact}</li>
+    </ul>
 
-        </div>
-    );
+    {session?.logged_in && (
+      <div className="d-flex gap-2 mb-3">
+        <button className="btn btn-outline-danger" onClick={() => setShowReport(true)}>Report Listing</button>
+
+        {(session.user_id === listing.user_id || session.role === 'admin') && (
+          <>
+            <button className="btn btn-warning" onClick={handleDelete}>Delete Listing</button>
+          </>
+        )}
+      </div>
+    )}
+
+    {showReport && (
+      <div className="mt-4">
+        <label className="form-label">Reason for Report</label>
+        <textarea
+          className="form-control mb-2"
+          value={reason}
+          onChange={e => setReason(e.target.value)}
+        />
+        <button className="btn btn-danger me-2" onClick={submitReport}>Submit Report</button>
+        <button className="btn btn-secondary" onClick={() => setShowReport(false)}>Cancel</button>
+      </div>
+    )}
+  </div>
+);
+
 }

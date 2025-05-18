@@ -1,0 +1,55 @@
+/* FONT + COLORS */
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #2C3E50;
+  background: linear-gradient(120deg, #f7f9fb, #e8ecf2);
+}
+
+/* BUTTONS */
+.btn-primary {
+  background-color: #4F81C7;
+  border-color: #4F81C7;
+}
+
+.btn-primary:hover {
+  background-color: #3a6ea5;
+  border-color: #3a6ea5;
+}
+
+.btn-outline-primary {
+  color: #4F81C7;
+  border-color: #4F81C7;
+}
+
+.btn-outline-primary:hover {
+  background-color: #4F81C7;
+  color: white;
+}
+
+/* CARD CUSTOMIZATION */
+.card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease-in-out;
+}
+
+.card:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-5px);
+  transition: 0.2s ease-in-out;
+}
+
+
+/* BADGE */
+.badge.bg-secondary {
+  background-color: #DDE6ED;
+  color: #2C3E50;
+}
+
+/* HEADINGS */
+h2 {
+  font-weight: 600;
+  color: #2C3E50;
+}
+

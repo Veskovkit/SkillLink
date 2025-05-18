@@ -42,23 +42,41 @@ function CreateListing() {
   };
 
   return (
-    <div className='create-listing-container'>
-      <h2>Create a New Listing</h2>
-      <form onSubmit={handleSubmit}>
-        <input name="title" placeholder="Title" onChange={handleChange} required />
-        <textarea name="description" placeholder="Description" onChange={handleChange} required />
-        <select name="category" onChange={handleChange} required>
-          <option value="">Select Category</option>
-          <option value="Plumbing">Plumbing</option>
-          <option value="Tutoring">Tutoring</option>
-          <option value="Babysitting">Babysitting</option>
-          <option value="Fitness">Fitness</option>
-        </select>
-        <input name="price" type="number" step="0.01" placeholder="Price" onChange={handleChange} required />
-        <input name="location" placeholder="Location" onChange={handleChange} required />
-        <button type="submit">Create Listing</button>
+    <div className="container mt-5">
+      <h2 className="mb-4">Create New Listing</h2>
+      <form onSubmit={handleSubmit} className="row g-3">
+        <div className="col-md-6">
+          <label className="form-label">Title</label>
+          <input type="text" className="form-control" name="title" value={form.title} onChange={handleChange} required />
+        </div>
+        <div className="col-md-6">
+          <label className="form-label">Category</label>
+          <select name="category" className="form-select" value={form.category} onChange={handleChange} required>
+            <option value="">Select category</option>
+            <option value="Tutoring">Tutoring</option>
+            <option value="Plumbing">Plumbing</option>
+            <option value="Babysitting">Babysitting</option>
+            <option value="Fitness">Fitness</option>
+          </select>
+        </div>
+        <div className="col-12">
+          <label className="form-label">Description</label>
+          <textarea name="description" className="form-control" value={form.description} onChange={handleChange} required />
+        </div>
+        <div className="col-md-6">
+          <label className="form-label">Price</label>
+          <input type="number" className="form-control" name="price" value={form.price} onChange={handleChange} required />
+        </div>
+        <div className="col-md-6">
+          <label className="form-label">Location</label>
+          <input type="text" className="form-control" name="location" value={form.location} onChange={handleChange} required />
+        </div>
+        <div className="col-12">
+          <button type="submit" className="btn btn-primary">Create Listing</button>
+        </div>
       </form>
     </div>
+
   );
 }
 

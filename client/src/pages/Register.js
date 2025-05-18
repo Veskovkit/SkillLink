@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import './Register.css';
-
 
 function Register() {
 
@@ -33,17 +31,59 @@ function Register() {
   };
 
   return (
-    <div className='auth-form-container'>
-      <h2>Register</h2>
-      {message && <p>{message}</p>}
-      <form onSubmit={handleSubmit}>
-        <input name="name" placeholder="First Name" onChange={handleChange} required />
-        <input name="last_name" placeholder="Last Name" onChange={handleChange} required />
-        <input name="email" placeholder="Email" onChange={handleChange} required />
-        <input type="password" name="password" placeholder="Password" onChange={handleChange} required />
-        <button type="submit">Register</button>
-      </form>
-    </div>
-  );
+  <div className="container mt-5" style={{ maxWidth: "500px" }}>
+    <h2 className="mb-4">Register</h2>
+    {message && <div className="alert alert-info">{message}</div>}
+
+    <form onSubmit={handleSubmit} className="d-grid gap-3">
+      <div>
+        <label className="form-label">First Name</label>
+        <input
+          type="text"
+          name="name"
+          className="form-control"
+          value={form.name}
+          onChange={handleChange}
+          required
+        />
+      </div>
+      <div>
+        <label className="form-label">Last Name</label>
+        <input
+          type="text"
+          name="last_name"
+          className="form-control"
+          value={form.last_name}
+          onChange={handleChange}
+          required
+        />
+      </div>
+      <div>
+        <label className="form-label">Email</label>
+        <input
+          type="email"
+          name="email"
+          className="form-control"
+          value={form.email}
+          onChange={handleChange}
+          required
+        />
+      </div>
+      <div>
+        <label className="form-label">Password</label>
+        <input
+          type="password"
+          name="password"
+          className="form-control"
+          value={form.password}
+          onChange={handleChange}
+          required
+        />
+      </div>
+      <button type="submit" className="btn btn-primary w-100">Register</button>
+    </form>
+  </div>
+);
+
 }
 export default Register;

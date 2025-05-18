@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import './Register.css';
-
 
 function Login() {
   const [form, setForm] = useState({ email: '', password: '' });
@@ -27,15 +25,37 @@ function Login() {
   };
 
   return (
-    <div className='auth-form-container'>
-      <h2>Login</h2>
-      {message && <p>{message}</p>}
-      <form onSubmit={handleSubmit}>
-        <input name="email" placeholder="Email" onChange={handleChange} required />
-        <input type="password" name="password" placeholder="Password" onChange={handleChange} required />
-        <button type="submit">Login</button>
-      </form>
-    </div>
-  );
+  <div className="container mt-5" style={{ maxWidth: "500px" }}>
+    <h2 className="mb-4">Login</h2>
+    {message && <div className="alert alert-info">{message}</div>}
+
+    <form onSubmit={handleSubmit} className="d-grid gap-3">
+      <div>
+        <label className="form-label">Email</label>
+        <input
+          type="email"
+          name="email"
+          className="form-control"
+          value={form.email}
+          onChange={handleChange}
+          required
+        />
+      </div>
+      <div>
+        <label className="form-label">Password</label>
+        <input
+          type="password"
+          name="password"
+          className="form-control"
+          value={form.password}
+          onChange={handleChange}
+          required
+        />
+      </div>
+      <button type="submit" className="btn btn-primary w-100">Login</button>
+    </form>
+  </div>
+);
+
 }
 export default Login;

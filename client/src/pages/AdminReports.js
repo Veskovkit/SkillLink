@@ -4,7 +4,6 @@ import './AdminReports.css';
 
 export default function AdminReports() {
   const [reports, setReports] = useState([]);
-  const [session, setSession] = useState(null);
 
   useEffect(() => {
     axios.get('http://88.200.63.148:5188/api/users/session', { withCredentials: true })
@@ -13,7 +12,6 @@ export default function AdminReports() {
           alert("Access denied");
           window.location.href = '/';
         } else {
-          setSession(res.data);
           fetchReports();
         }
       });
@@ -35,13 +33,13 @@ export default function AdminReports() {
   };
 
   return (
-    <div className="admin-reports-container">
-      <h2>Reported Listings</h2>
+    <div className="container mt-5">
+      <h2 className="mb-4">Reported Listings</h2>
       {reports.length === 0 ? (
-        <p>No reports at the moment.</p>
+        <p className="text-muted">No reports at the moment.</p>
       ) : (
-        <table>
-          <thead>
+        <table className="table table-bordered">
+          <thead className="table-light">
             <tr>
               <th>Reporter</th>
               <th>Reporter ID</th>
@@ -58,7 +56,7 @@ export default function AdminReports() {
                 <td>{report.listing_title}</td>
                 <td>{report.reason}</td>
                 <td>
-                  <button onClick={() => resolveReport(report.id)}>Resolve</button>
+                  <button className="btn btn-danger btn-sm" onClick={() => resolveReport(report.id)}>Resolve</button>
                 </td>
               </tr>
             ))}
@@ -66,5 +64,6 @@ export default function AdminReports() {
         </table>
       )}
     </div>
+
   );
 }
