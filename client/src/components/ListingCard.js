@@ -34,7 +34,7 @@ export default function ListingCard({ listing }) {
         <ul className="list-unstyled mt-3 mb-4 text-sm text-muted">
           <li className="mb-1"><FaDollarSign className="me-2 text-primary" /> ${listing.price}</li>
           <li className="mb-1"><FaMapMarkerAlt className="me-2 text-danger" /> {listing.location}</li>
-          <li><FaUser className="me-2 text-info" /> {listing.owner_name}</li>
+          <li><FaUser className="me-2 text-info" /> {listing.owner_name} {listing.owner_lastname}</li>
         </ul>
 
         <Link to={`/listing/${listing.id}`} className="btn btn-outline-primary btn-sm mt-auto">

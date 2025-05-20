@@ -43,8 +43,8 @@ export default function Home() {
         }}
       >
         <div className="container text-center">
-          <h1 className="display-5 fw-bold">Find Trusted Local Services</h1>
-          <p className="lead mb-4">
+          <h1 data-aos="zoom-in" className="display-5 fw-bold">Find Trusted Local Services</h1>
+          <p data-aos="fade-up" data-aos-delay="200"className="lead mb-4">
             Browse, book, and post services in your area with SkillLink — your community's marketplace.
           </p>
         </div>
