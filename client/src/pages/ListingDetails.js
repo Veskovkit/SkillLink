@@ -5,6 +5,7 @@ import tutoringImg from '../category-images/tutoring.jpg';
 import plumbingImg from '../category-images/plumbing.jpg';
 import babysittingImg from '../category-images/babysitting.jpg';
 import fitnessImg from '../category-images/fitness.jpg';
+import UserProfile from '../components/UserProfile';
 
 const getCategoryImage = (category) => {
       switch (category) {
@@ -90,10 +91,14 @@ export default function ListingDetails() {
           <p><strong>Price:</strong> ${listing.price}</p>
           <p><strong>Location:</strong> {listing.location}</p>
         </div>
-        <div className="col-md-6">
-          <p><strong>Posted by:</strong> {listing.owner_name}</p>
-          <p><strong>Contact:</strong> {listing.contact}</p>
-        </div>
+           <div className="col-md-6">
+             <UserProfile user={{
+               name: listing.owner_name,
+               last_name: listing.owner_lastname,
+               contact: listing.contact,
+               profile_picture: listing.profile_picture
+             }} />
+           </div>
       </div>
 
       {session?.logged_in && (
