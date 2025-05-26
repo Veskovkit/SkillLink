@@ -47,6 +47,7 @@ export default function Navbar() {
               </Link>
             )}
             <button className="btn btn-outline-dark btn-sm" onClick={handleLogout}>Logout</button>
+            <Link to="/edit-profile" className="dropdown-item">Edit Profile</Link>
           </>
         )}
       </div>

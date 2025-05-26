@@ -157,6 +157,27 @@ db.deleteReportById = (id) => {
     });
   });
 };
+db.updateUserImage = (user_id, filename) => {
+  return new Promise((resolve, reject) => {
+    conn.query('UPDATE users SET profile_picture = ? WHERE id = ?', [filename, user_id], (err, res) => {
+      if (err) return reject(err);
+      resolve(res);
+    });
+  });
+};
+db.updateUserProfile = (id, name, last_name, contact, profile_picture) => {
+  return new Promise((resolve, reject) => {
+    conn.query(
+      'UPDATE users SET name = ?, last_name = ?, contact = ?, profile_picture = ? WHERE id = ?',
+      [name, last_name, contact, profile_picture, id],
+      (err, res) => {
+        if (err) return reject(err);
+        resolve(res);
+      }
+    );
+  });
+};
+
 
 
 

@@ -4,7 +4,6 @@ const conn = require('./DB/dbConn');  // Import the connection
 require('dotenv').config(); // This loads the .env file
 const app = express();
 const cors = require('cors');
-
 const PORT = 5188;
 
 
@@ -34,6 +33,8 @@ app.use(cors({
   origin: 'http://88.200.63.148:3000',
   credentials: true
 }))
+app.use('/uploads', express.static('uploads'));
+
 
 
 // Basic route to test server is running
