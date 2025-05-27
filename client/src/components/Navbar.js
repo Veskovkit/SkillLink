@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
-import { FaUser } from 'react-icons/fa';
-
 
 export default function Navbar() {
   const [session, setSession] = useState({ logged_in: false, user_name: '' });
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   useEffect(() => {
     axios.get('http://88.200.63.148:5188/api/users/session', { withCredentials: true })
@@ -22,6 +21,12 @@ export default function Navbar() {
         window.location.reload();
       });
   };
+  const toggleDropdown = () => setDropdownOpen(prev => !prev);
+  const closeDropdown = () => setDropdownOpen(false);
+
+  const profileImage = session.profile_picture
+    ? `http://88.200.63.148:5188/uploads/${session.profile_picture}`
+    : 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
 
   return (
     <nav className="navbar navbar-light bg-light px-4 d-flex justify-content-between align-items-center">
@@ -40,14 +45,34 @@ export default function Navbar() {
           </>
         ) : (
           <>
-            <span className="text-dark align-items-center gap-2"><FaUser className="text-info"/> {session.user_name}</span>
+          <div className="position-relative">
+            <div
+              className="user-dropdown-trigger d-flex align-items-center gap-2"
+              onClick={toggleDropdown}
+              style={{ cursor: 'pointer' }}
+            >
+              <img
+                src={profileImage}
+                alt="Profile"
+                className="rounded-circle"
+                style={{ width: '35px', height: '35px', objectFit: 'cover' }}
+              />
+              <span className="fw-semibold">{session.user_name}</span>
+            </div>
+
+            {dropdownOpen && (
+              <div className="user-dropdown position-absolute end-0 mt-2 p-2 shadow bg-white rounded">
+                <Link to="/edit-profile" className="dropdown-item" onClick={closeDropdown}>Edit Profile</Link>
+                <button className="dropdown-item text-danger" onClick={handleLogout}>Logout</button>
+              </div>
+            )}
+          </div>
+
             {session.role === 'admin' && (
               <Link className="btn btn-outline-warning btn-sm" to="/admin/reports">
                 Admin Panel
               </Link>
             )}
-            <button className="btn btn-outline-dark btn-sm" onClick={handleLogout}>Logout</button>
-            <Link to="/edit-profile" className="dropdown-item">Edit Profile</Link>
           </>
         )}
       </div>
