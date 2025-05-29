@@ -7,7 +7,9 @@ import Login from './pages/Login';
 import CreateListing from './pages/CreateListing';
 import ListingDetails from './pages/ListingDetails';
 import AdminReports from './pages/AdminReports';
-import EditProfile from './pages/EditProfile'
+import EditProfile from './pages/EditProfile';
+import MyRequests from './pages/MyRequests';
+import MyBookings from './pages/MyBookings';
 
 
 
@@ -23,6 +25,8 @@ function App() {
         <Route path="/listing/:id" element={<ListingDetails />} />
         <Route path="/admin/reports" element={<AdminReports />} />
         <Route path="/edit-profile" element={<EditProfile />} />
+        <Route path="/my-requests" element={<MyRequests />} />
+        <Route path="/my-bookings" element={<MyBookings />} />
       </Routes>
     </Router>
   );

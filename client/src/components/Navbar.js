@@ -63,6 +63,8 @@ export default function Navbar() {
             {dropdownOpen && (
               <div className="user-dropdown position-absolute end-0 mt-2 p-2 shadow bg-white rounded">
                 <Link to="/edit-profile" className="dropdown-item" onClick={closeDropdown}>Edit Profile</Link>
+                <Link className="dropdown-item" to="/my-requests" onClick={closeDropdown}>My Requests</Link>
+                <Link className="dropdown-item" to="/my-bookings" onClick={closeDropdown}>My Bookings</Link>
                 <button className="dropdown-item text-danger" onClick={handleLogout}>Logout</button>
               </div>
             )}
