@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
+import ReviewModal from '../components/ReviewModal';
 
 export default function MyRequests() {
   const [bookings, setBookings] = useState([]);
+  const [showReviewModal, setShowReviewModal] = useState(null);
+
 
   useEffect(() => {
     axios.get('http://88.200.63.148:5188/api/bookings/user', { withCredentials: true })
@@ -30,11 +33,28 @@ export default function MyRequests() {
                 <p className="mb-0">
                   <strong>Status:</strong> <span className={`badge bg-${getStatusColor(booking.status)}`}>{booking.status}</span>
                 </p>
+                {booking.status === 'finished' && !booking.has_review && (
+                    <button className="btn btn-outline-primary btn-sm mt-2"
+                        onClick={() => setShowReviewModal(booking.id)}>
+                        Leave Review
+                    </button>
+                      )}
+
               </div>
             </li>
           ))}
         </ul>
       )}
+          {showReviewModal && (
+              <ReviewModal
+                  bookingId={showReviewModal}
+                  onClose={() => setShowReviewModal(null)}
+                  onSubmitted={() => {
+                      setBookings(prev => prev.map(b => b.id === showReviewModal ? { ...b, has_review: 1 } : b));
+                  }}
+              />
+          )}
+
     </div>
   );
 }

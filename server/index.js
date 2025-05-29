@@ -13,6 +13,7 @@ const usersRoute = require('./routes/users');
 const listingRoutes = require('./routes/listings');
 const reportRoutes = require('./routes/reports');
 const bookingRoutes = require('./routes/bookings');
+const reviewRoutes = require('./routes/reviews');
 
 
 
@@ -54,6 +55,7 @@ app.use('/api/users', usersRoute);
 app.use('/api/listings', listingRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/bookings', bookingRoutes);
+app.use('/api/reviews', reviewRoutes);
 
 
 

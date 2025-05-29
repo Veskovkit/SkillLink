@@ -191,16 +191,17 @@ db.insertBooking = (userId, listingId, date, time, note) => {
 
 db.getUserBookings = (userId) => {
   return new Promise((resolve, reject) => {
-    const query = `
+    const sql = `
       SELECT b.id, b.date, b.time, b.status, b.note, b.created_at,
-             l.title AS listing_title, l.id AS listing_id
+             l.title AS listing_title, l.id AS listing_id,
+             CASE WHEN r.id IS NULL THEN 0 ELSE 1 END AS has_review
       FROM bookings b
       JOIN listings l ON b.listing_id = l.id
+      LEFT JOIN reviews r ON r.booking_id = b.id
       WHERE b.user_id = ?
       ORDER BY b.created_at DESC
     `;
-
-    conn.query(query, [userId], (err, results) => {
+    conn.query(sql, [userId], (err, results) => {
       if (err) return reject(err);
       return resolve(results);
     });
@@ -246,13 +247,15 @@ db.getBookingWithOwner = (bookingId) => {
     });
   });
 };
-
-
-
-
-
-
-
+db.addReview = (bookingId, reviewerId, rating, comment) => {
+  return new Promise((resolve, reject) => {
+    const sql = `INSERT INTO reviews (booking_id, reviewer_id, rating, comment) VALUES (?, ?, ?, ?)`;
+    conn.query(sql, [bookingId, reviewerId, rating, comment], (err, result) => {
+      if (err) return reject(err);
+      resolve(result);
+    });
+  });
+};
 
 
 module.exports = db;
