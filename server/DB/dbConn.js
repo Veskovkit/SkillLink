@@ -178,6 +178,76 @@ db.updateUserProfile = (id, name, last_name, contact, profile_picture) => {
     );
   });
 };
+db.insertBooking = (userId, listingId, date, time, note) => {
+  return new Promise((resolve, reject) => {
+    const sql = `INSERT INTO bookings (user_id, listing_id, date, time, note, status)
+                 VALUES (?, ?, ?, ?, ?, 'pending')`;
+    conn.query(sql, [userId, listingId, date, time, note], (err, res) => {
+      if (err) return reject(err);
+      resolve(res);
+    });
+  });
+};
+
+db.getUserBookings = (userId) => {
+  return new Promise((resolve, reject) => {
+    const query = `
+      SELECT b.id, b.date, b.time, b.status, b.note, b.created_at,
+             l.title AS listing_title, l.id AS listing_id
+      FROM bookings b
+      JOIN listings l ON b.listing_id = l.id
+      WHERE b.user_id = ?
+      ORDER BY b.created_at DESC
+    `;
+
+    conn.query(query, [userId], (err, results) => {
+      if (err) return reject(err);
+      return resolve(results);
+    });
+  });
+};
+db.getOwnerBookings = (ownerId) => {
+  return new Promise((resolve, reject) => {
+    const sql = `
+      SELECT b.*, l.title AS listing_title, u.name AS user_name, u.email AS user_email
+      FROM bookings b
+      JOIN listings l ON b.listing_id = l.id
+      JOIN users u ON b.user_id = u.id
+      WHERE l.user_id = ?
+      ORDER BY b.created_at DESC
+    `;
+    conn.query(sql, [ownerId], (err, res) => {
+      if (err) return reject(err);
+      resolve(res);
+    });
+  });
+};
+db.updateBookingStatus = (bookingId, status) => {
+  return new Promise((resolve, reject) => {
+    const sql = `UPDATE bookings SET status = ? WHERE id = ?`;
+    conn.query(sql, [status, bookingId], (err, res) => {
+      if (err) return reject(err);
+      resolve(res);
+    });
+  });
+};
+
+db.getBookingWithOwner = (bookingId) => {
+  return new Promise((resolve, reject) => {
+    const sql = `
+      SELECT b.*, l.user_id AS owner_id
+      FROM bookings b
+      JOIN listings l ON b.listing_id = l.id
+      WHERE b.id = ?
+    `;
+    conn.query(sql, [bookingId], (err, res) => {
+      if (err) return reject(err);
+      resolve(res[0]);
+    });
+  });
+};
+
+
 
 
 
