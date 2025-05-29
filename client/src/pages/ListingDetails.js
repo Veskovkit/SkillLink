@@ -6,6 +6,8 @@ import plumbingImg from '../category-images/plumbing.jpg';
 import babysittingImg from '../category-images/babysitting.jpg';
 import fitnessImg from '../category-images/fitness.jpg';
 import UserProfile from '../components/UserProfile';
+import ReportForm from '../components/ReportForm';
+import BookNowForm from '../components/BookNowForm';
 
 const getCategoryImage = (category) => {
       switch (category) {
@@ -25,7 +27,9 @@ export default function ListingDetails() {
     const [session, setSession] = useState(null);
 
     const [showReport, setShowReport] = useState(false);
-    const [reason, setReason] = useState('');
+    const [showBookingForm, setShowBookingForm] = useState(false);
+
+
 
     useEffect(() => {
         axios.get(`http://88.200.63.148:5188/api/listings/${id}`)
@@ -49,23 +53,6 @@ export default function ListingDetails() {
                 });
         }
     };
-    const submitReport = () => {
-        if (!reason.trim()) return alert("Please enter a reason");
-
-        axios.post('http://88.200.63.148:5188/api/reports', {
-            listingId: listing.id,
-            reason
-        }, { withCredentials: true })
-            .then(() => {
-                alert("Report submitted. Thank you.");
-                setShowReport(false);
-                setReason('');
-            })
-            .catch(err => {
-                alert("Failed to report: ");
-            });
-    };
-
 
     if (!listing) return <p>Loading listing...</p>;
 
@@ -103,28 +90,27 @@ export default function ListingDetails() {
 
       {session?.logged_in && (
         <div className="d-flex gap-2">
-          <button className="btn btn-outline-danger" onClick={() => setShowReport(true)}>Report Listing</button>
-
+             <button className="btn btn-outline-danger me-2" onClick={() => setShowReport(true)}>
+               Report Listing
+             </button>
           {(session.user_id === listing.user_id || session.role === 'admin') && (
             <>
               <button className="btn btn-warning" onClick={handleDelete}>Delete</button>
             </>
           )}
+          {session.user_id !== listing.user_id && (
+            <button className="btn btn-success me-2" onClick={() => setShowBookingForm(true)}>
+              Book Now
+            </button>
+          )}
         </div>
       )}
-
-      {showReport && (
-        <div className="mt-4">
-          <label className="form-label">Reason for Report</label>
-          <textarea
-            className="form-control mb-2"
-            value={reason}
-            onChange={e => setReason(e.target.value)}
-          />
-          <button className="btn btn-danger me-2" onClick={submitReport}>Submit Report</button>
-          <button className="btn btn-secondary" onClick={() => setShowReport(false)}>Cancel</button>
-        </div>
-      )}
+         {showReport && (
+           <ReportForm listingId={listing.id} onClose={() => setShowReport(false)} />
+         )}
+         {showBookingForm && (
+           <BookNowForm listingId={listing.id} onClose={() => setShowBookingForm(false)} />
+         )}
     </div>
   </div>
 );
