@@ -33,5 +33,17 @@ reviews.post('/', async (req, res) => {
     res.status(500).json({ success: false, message: "Database error" });
   }
 });
+//get reviews for a listing
+reviews.get('/listing/:id', async (req, res) => {
+  try {
+    const listingId = req.params.id;
+    const reviews = await DB.getReviewsByListing(listingId);
+    res.json({ success: true, reviews });
+  } catch (err) {
+    console.error("Error fetching reviews for listing:", err);
+    res.status(500).json({ success: false });
+  }
+});
+
 
 module.exports = reviews;

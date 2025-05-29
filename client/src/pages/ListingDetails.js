@@ -8,6 +8,8 @@ import fitnessImg from '../category-images/fitness.jpg';
 import UserProfile from '../components/UserProfile';
 import ReportForm from '../components/ReportForm';
 import BookNowForm from '../components/BookNowForm';
+import ListingReviews from '../components/ListingReviews';
+
 
 const getCategoryImage = (category) => {
       switch (category) {
@@ -111,6 +113,7 @@ export default function ListingDetails() {
          {showBookingForm && (
            <BookNowForm listingId={listing.id} onClose={() => setShowBookingForm(false)} />
          )}
+         <ListingReviews listingId={id} />
     </div>
   </div>
 );

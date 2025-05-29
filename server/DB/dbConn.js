@@ -256,6 +256,25 @@ db.addReview = (bookingId, reviewerId, rating, comment) => {
     });
   });
 };
+db.getReviewsByListing = (listingId) => {
+  return new Promise((resolve, reject) => {
+    const sql = `
+      SELECT 
+        r.rating, r.comment, r.created_at,
+        u.name, u.last_name, u.profile_picture
+      FROM reviews r
+      JOIN bookings b ON r.booking_id = b.id
+      JOIN users u ON r.reviewer_id = u.id
+      WHERE b.listing_id = ?
+      ORDER BY r.created_at DESC
+    `;
+    conn.query(sql, [listingId], (err, results) => {
+      if (err) return reject(err);
+      return resolve(results);
+    });
+  });
+};
+
 
 
 module.exports = db;
